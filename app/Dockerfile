@@ -23,6 +23,7 @@ COPY app.py .
 # Drop all Linux capabilities; run as non-root
 USER appuser
 
+ENV HOST=0.0.0.0
 EXPOSE 8000
 
 # Container health check — required for ALB target-group health checks

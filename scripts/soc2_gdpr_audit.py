@@ -17,12 +17,12 @@ from botocore.exceptions import ClientError
 # Use Mumbai region by default (change to match your deployment)
 REGION = "ap-south-1"
 
-s3  = boto3.client("s3")
+s3 = boto3.client("s3")
 ec2 = boto3.client("ec2", region_name=REGION)
 rds = boto3.client("rds", region_name=REGION)
 
 violations: list[str] = []
-passed:     list[str] = []
+passed: list[str] = []
 
 
 def check_s3_encryption() -> None:
@@ -56,7 +56,7 @@ def check_security_groups() -> None:
         sg_name = sg.get("GroupName", sg["GroupId"])
         for rule in sg.get("IpPermissions", []):
             from_port = rule.get("FromPort", 0)
-            to_port   = rule.get("ToPort", 0)
+            to_port = rule.get("ToPort", 0)
             for cidr_range in rule.get("IpRanges", []):
                 cidr = cidr_range.get("CidrIp", "")
                 if cidr == "0.0.0.0/0":

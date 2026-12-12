@@ -12,10 +12,10 @@ from http.server import BaseHTTPRequestHandler, HTTPServer
 # In-memory patient directory (Simulated database records)
 # ---------------------------------------------------------------------------
 PATIENTS = [
-    {"id": 1, "name": "Alice Sharma",   "age": 34, "diagnosis": "Cardiology (Hypertension)", "room": "ICU-102", "status": "Stable"},
-    {"id": 2, "name": "Ravi Kumar",     "age": 56, "diagnosis": "Endocrinology (Diabetes T2)", "room": "Ward-3A", "status": "Admitted"},
-    {"id": 3, "name": "Priya Nair",     "age": 28, "diagnosis": "Pulmonology (Asthma)",       "room": "Ward-2B", "status": "Observation"},
-    {"id": 4, "name": "Devanathan M",   "age": 62, "diagnosis": "Neurology (Post-Op Check)",  "room": "Suite-01", "status": "Recovering"},
+    {"id": 1, "name": "Alice Sharma", "age": 34, "diagnosis": "Cardiology (Hypertension)", "room": "ICU-102", "status": "Stable"},
+    {"id": 2, "name": "Ravi Kumar", "age": 56, "diagnosis": "Endocrinology (Diabetes T2)", "room": "Ward-3A", "status": "Admitted"},
+    {"id": 3, "name": "Priya Nair", "age": 28, "diagnosis": "Pulmonology (Asthma)", "room": "Ward-2B", "status": "Observation"},
+    {"id": 4, "name": "Devanathan M", "age": 62, "diagnosis": "Neurology (Post-Op Check)", "room": "Suite-01", "status": "Recovering"},
 ]
 
 HTML_TEMPLATE = """<!DOCTYPE html>
@@ -115,7 +115,7 @@ HTML_TEMPLATE = """<!DOCTYPE html>
       border-bottom: 1px solid var(--surface-border);
     }
     tr:hover td { background: rgba(255, 255, 255, 0.02); }
-    
+
     .pill {
       display: inline-block;
       padding: 3px 10px;
@@ -278,7 +278,7 @@ def _generate_html() -> str:
             "Observation": "pill-obs",
             "Recovering": "pill-rec",
         }.get(status, "pill-admitted")
-        
+
         row = f"""<tr>
           <td><strong>#{p['id']}</strong></td>
           <td>{p['name']}</td>
@@ -391,7 +391,6 @@ class HospitalHandler(BaseHTTPRequestHandler):
 # ---------------------------------------------------------------------------
 def app(environ, start_response):
     path = environ.get("PATH_INFO", "/")
-    method = environ.get("REQUEST_METHOD", "GET")
 
     if path == "/health":
         body = json.dumps({"status": "healthy", "service": "hospital-management"}).encode("utf-8")
@@ -413,7 +412,7 @@ def app(environ, start_response):
 
 
 if __name__ == "__main__":
-    host = os.getenv("HOST", "0.0.0.0")
+    host = os.getenv("HOST", "127.0.0.1")
     port = int(os.getenv("PORT", "8000"))
     server = HTTPServer((host, port), HospitalHandler)
     print(f"Hospital Management UI & API running on http://localhost:{port}")
