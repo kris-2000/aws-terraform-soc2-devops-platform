@@ -41,9 +41,11 @@ jobs:
         run: bandit -r app/ scripts/ -ll
 
       - name: ShellCheck — Bash script linting
-        uses: ludeeus/action-shellcheck@master
-        with:
-          scandir: './scripts'
+        run: |
+          if ! command -v shellcheck >/dev/null 2>&1; then
+            sudo apt-get update && sudo apt-get install -y shellcheck
+          fi
+          shellcheck scripts/*.sh
 
       - name: Setup Terraform
         uses: hashicorp/setup-terraform@v3

@@ -91,7 +91,7 @@ mysqldump \
 
 log "Database dump created: ${BACKUP_FILE} ($(du -sh "$BACKUP_FILE" | cut -f1))"
 
-# Upload with server-side encryption (AES256) — SOC2 encryption in transit+at rest
+# Upload with server-side encryption (AES256) -- SOC2 encryption in transit+at rest
 aws s3 cp "$BACKUP_FILE" "${S3_BUCKET}/backups/${DB_NAME}/" \
   --sse AES256 \
   --metadata "backup-timestamp=${TIMESTAMP},db-name=${DB_NAME}"
